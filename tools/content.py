@@ -12,8 +12,8 @@ Coordinators Working Group, Knowledge Hub, DCAP Working Group, email and meeting
 organisations are removed: each need is paraphrased and counted, never quoted.
 """
 
-VERSION = "1.7.0"
-BUILD_DATE = "2026-11-22"
+VERSION = "1.8.0"
+BUILD_DATE = "2026-12-02"
 CONTENT_CHECKED = "2026-11-18"          # date the GOV.UK sources were last re-read
 REGISTER_SNAPSHOT = "2026-11-18"        # Question and Insight Register snapshot used for the needs
 STALE_AFTER_DAYS = 30
@@ -437,6 +437,7 @@ AUDIENCES = {"coordinator": "Coordinators", "cdo": "Chief data officers", "owner
 
 # What changed, newest first. Items flagged as new show a "New" marker for 30 days.
 CHANGES = [
+    ("2026-12-02", "1.8.0", "New terms of use page, linked from every page and from the Microsoft 365 app. The Teams, Outlook and Microsoft 365 app package no longer asks for a permission it did not use, and every build now checks the package against Microsoft's own schemas before it can be published."),
     ("2026-11-22", "1.7.0", "New quality plan tool: check a data quality action plan built on the GOV.UK template, build one step by step, or test your own process against the seven steps, all on your device, with each check linked to the part of the guide that asks for it. Download a plan as W3C Data Quality Vocabulary (DQV) linked to the asset's catalogue record, and see how each part maps to DQV and DCAT. The six data quality dimensions are published as a shared vocabulary. Three new glossary words."),
     ("2026-11-22", "1.6.1", "In the app, on a phone, the text on the opening screen could sit over the artwork and was hard to read. It now sits on a dark panel that keeps it readable."),
     ("2026-11-22", "1.6.0", "From the DAM Policy FAQs (November 2026): three more decisions that are yours (how you organise and resource the work, what you do with data that is critical to you but not in scope, and which other assets you catalogue), who is accountable when there is no chief data officer, and a fuller answer on resourcing. The journey for each role is now tested to stay within three choices of the home page. In the app, a single search result now says 1 result."),

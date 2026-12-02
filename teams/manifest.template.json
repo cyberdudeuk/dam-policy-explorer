@@ -1,13 +1,13 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/teams/v1.19/MicrosoftTeams.schema.json",
   "manifestVersion": "1.19",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "id": "62391348-f59f-420b-a834-0e2bcc33d2fc",
   "developer": {
     "name": "Government Digital Service",
     "websiteUrl": "{{HOST}}/about.html",
     "privacyUrl": "{{HOST}}/about.html#privacy",
-    "termsOfUseUrl": "{{HOST}}/about.html#transparency"
+    "termsOfUseUrl": "{{HOST}}/terms.html"
   },
   "name": {"short": "DAM Policy Explorer", "full": "DAM Policy Explorer: the Data Asset Management Policy in one place"},
   "description": {
@@ -24,7 +24,6 @@
     {"entityId": "about", "scopes": ["personal"]}
   ],
   "copilotAgents": {"declarativeAgents": [{"id": "damPolicyAssistant", "file": "declarativeAgent.json"}]},
-  "permissions": ["identity"],
   "validDomains": ["{{DOMAIN}}"],
   "showLoadingIndicator": false,
   "isFullScreen": false

@@ -107,7 +107,7 @@
     'guide.html': 'How to use the explorer, tours, tutorials and how to set it up', 'resources.html': 'Guidance, templates and tools in one list',
     'ask.html': 'Ask a question in your own words', 'embed.html': 'Make the policy part of business as usual and change',
     'glossary.html': 'What the words mean', 'team.html': 'How GDS processes returns', 'about.html': 'Why it exists, how it was made, privacy and roadmap',
-    'accessibility.html': 'Accessibility and inclusion statement'};
+    'accessibility.html': 'Accessibility and inclusion statement', 'terms.html': 'What you can expect from this app, and what we ask of you'};
   $$('.xnav a').forEach(function (a) { var k = (a.getAttribute('href') || '').split('#')[0]; if (NAVTIP[k] && !a.hasAttribute('data-tip')) a.setAttribute('data-tip', NAVTIP[k]); });
   var AUTOTIP = [['.menu-btn', 'Show or hide the menu'], ['.settings-btn', 'Colours, text size, spacing and animation'], ['.hs-btn', 'Search the explorer'],
     ['.drawer-switch', 'Show or hide the list of sections on this page'], ['.mark', 'Mark this step as done or not done'], ['.copy', 'Copy a link you can paste into Teams or an email'],
