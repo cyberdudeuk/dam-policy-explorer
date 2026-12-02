@@ -35,6 +35,8 @@ jobs:
         run: python -I tools/build.py --home-url "https://cyberdudeuk.github.io/dam-policy-explorer/"
       - name: Check (static, functional, 3 widths x 3 themes with axe-core, negative tests)
         run: python -I tests/check.py --negative
+      - name: Microsoft 365 app package (Microsoft's Teams and Copilot agent schemas, Teams store rules, negative tests)
+        run: python -I tests/check_teams.py --negative
       - name: Power Apps build (same content as the site; fails on any generator check or if pa/ is out of date)
         run: |
           python -I tests/check_powerapp.py

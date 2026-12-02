@@ -21,7 +21,7 @@ NAV = [("index.html", "Home", "i-home"), ("policy.html", "The policy", "i-book")
        ("asset-test.html", "Asset test", "i-target"), ("dqap.html", "Quality plan", "i-check"), ("examples.html", "Examples", "i-layers"), ("track.html", "Track", "i-dashboard"), ("questions.html", "Questions", "i-help"), ("people.html", "Roles", "i-people"),
        ("capabilities.html", "Capabilities", "i-map")]
 MORE = [("guide.html", "User guide and set-up", "i-book"), ("resources.html", "Resources", "i-folder"), ("ask.html", "Ask", "i-chat"), ("embed.html", "Embed it", "i-layers"), ("glossary.html", "Glossary", "i-tag"), ("team.html", "For the GDS team", "i-inbox"),
-        ("about.html", "About this app", "i-info"), ("accessibility.html", "Accessibility", "i-shield")]
+        ("about.html", "About this app", "i-info"), ("accessibility.html", "Accessibility", "i-shield"), ("terms.html", "Terms of use", "i-doc")]
 
 def sprite():
     s = (SRC / "index.html").read_text()
@@ -141,6 +141,7 @@ def footer():
       <li><a href="about.html">About, roadmap and what changed</a></li>
       <li><a href="about.html#transparency">How it was made, and the use of AI</a></li>
       <li><a href="about.html#privacy">Privacy: what stays on your device</a></li>
+      <li><a href="terms.html">Terms of use</a></li>
       <li><a href="accessibility.html">Accessibility and inclusion</a></li>
       <li><a href="{E(C.CONTACT)}">Contact us (form)</a></li></ul></section>
     <section aria-labelledby="f2"><h2 id="f2" class="small-h">Published guidance</h2><ul>{pol}</ul></section>
@@ -184,6 +185,7 @@ NEXT = {
     "team.html": (("See what coordinators are asking", "questions.html#asked"), [("Check a return", "return.html#check"), ("About this app", "about.html")]),
     "about.html": (("Tell us what you think", None), [("Accessibility", "accessibility.html"), ("Roadmap", "about.html#roadmap")]),
     "accessibility.html": (("Change the display settings", "#settings"), [("About this app", "about.html")]),
+    "terms.html": (("Read about privacy", "about.html#privacy"), [("About this app", "about.html"), ("Accessibility", "accessibility.html")]),
 }
 def next_block(fname):
     if fname not in NEXT: return ""
@@ -1043,6 +1045,41 @@ def accessibility():
 <p class="small muted">This statement was prepared on {long_date(C.BUILD_DATE)}.</p>
 ''', "How accessible and inclusive the DAM Policy Explorer is, and how to tell us about a problem.")
 
+def terms():
+    return page("terms.html", "Terms of use", f'''
+<h1>Terms of use</h1>
+<p class="lead">What you can expect from the DAM Policy Explorer, and what we ask of you when you use it, in a web browser, in Microsoft Teams, in Outlook, in the Microsoft 365 app or through the DAM Policy assistant in Copilot.</p>
+
+<h2 id="what">What this app is</h2>
+<p>The DAM Policy Explorer helps people in UK government departments and arm's length bodies put the Data Asset Management Policy into practice. It is made by the Government Digital Service (GDS). It is a prototype: it explains the policy, it is not the policy.</p>
+
+<h2 id="authority">GOV.UK comes first</h2>
+<p>The published policy and guidance on GOV.UK are the authority. If anything in this app differs from GOV.UK, follow GOV.UK. Each answer says where it comes from and whether it is the published policy, a GDS position, suggested practice or still open. Check important answers against the source before you act on them.</p>
+
+<h2 id="ai">The DAM Policy assistant</h2>
+<p>The assistant in Microsoft 365 Copilot is an AI. It answers only from GOV.UK, this app and the DAM capability playbooks, and it cites them, but it can still be wrong. Do not give it personal data, the names of data owners or the contents of your return.</p>
+
+<h2 id="your-use">Using the app</h2>
+<ul>
+<li>You can use the app without signing in. It does not ask for a password.</li>
+<li>Do not try to break, overload or get round the security of the app or the services it runs on.</li>
+<li>Files you check, such as your list of assets, are read by your own browser and are never uploaded. <a href="about.html#privacy">Read about privacy</a>.</li>
+</ul>
+
+<h2 id="reuse">Reusing the content</h2>
+<p>You can reuse the text of this app under the <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/">Open Government Licence v3.0</a>, except where it says otherwise. The source code is published under the MIT licence.</p>
+
+<h2 id="availability">Availability and changes</h2>
+<p>We aim to keep the app available and up to date, but we cannot promise it will always be available or free of errors. We may change or withdraw it. Changes are listed under <a href="about.html#changes">What changed</a>, and these terms show the date they were last updated.</p>
+
+<h2 id="links">Links to other sites</h2>
+<p>The app links to GOV.UK and other sites. We are not responsible for their content.</p>
+
+<h2 id="contact">Contact</h2>
+<p><a href="{E(C.CONTACT)}">Use our contact form</a> to ask a question about these terms or report a problem.</p>
+<p class="small muted">These terms were last updated on {long_date(C.BUILD_DATE)}.</p>
+''', "Terms of use for the DAM Policy Explorer and the DAM Policy assistant.")
+
 # ---------- base pages, rewrapped ----------
 BANNED_FIX = [(r"(?:the )?GDS Government Data directorate - Data Quality (?:&amp;|&) Management team", "the GDS team"),
               (r"[Tt]he Data Quality (?:&amp;|&) Management team", "The GDS team"),
@@ -1114,7 +1151,7 @@ def main():
     for f in (ROOT / "assets").iterdir(): shutil.copy(f, OUT / "assets" / f.name)
     pages = {
         "index.html": home(), "policy.html": policy(), "asset-test.html": asset_test(), "questions.html": questions(), "embed.html": embed(),
-        "resources.html": resources(), "examples.html": examples(), "glossary.html": glossary(), "people.html": people(), "capabilities.html": capabilities(), "ask.html": ask(), "track.html": track(), "dqap.html": dqap(), "guide.html": guide(), "about.html": about(), "accessibility.html": accessibility(),
+        "resources.html": resources(), "examples.html": examples(), "glossary.html": glossary(), "people.html": people(), "capabilities.html": capabilities(), "ask.html": ask(), "track.html": track(), "dqap.html": dqap(), "guide.html": guide(), "about.html": about(), "accessibility.html": accessibility(), "terms.html": terms(),
         "return.html": rewrap("return.html", "Your return", "Make your organisation's data asset return in twelve steps.", ("checker.js", "page.js", "explorer.js")),
         "team.html": rewrap("team.html", "For the GDS team", "How the GDS team processes returns and answers questions.", ("checker.js", "process.js", "process-ui.js", "page.js", "explorer.js")),
     }
