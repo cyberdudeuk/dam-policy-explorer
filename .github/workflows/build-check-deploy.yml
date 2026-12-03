@@ -42,12 +42,16 @@ jobs:
           python -I tests/check_powerapp.py
           python -I tools/powerapp.py
           git diff --exit-code -- pa/
+      - name: Forwarding site (D-40; the Explorer lives in the Data Asset Management Hub, which installs it from a pinned commit)
+        run: |
+          python -I tools/retire.py out forward
+          python -I tests/check_retire.py out forward --negative
       - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
         if: github.event_name != 'pull_request'
       - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         if: github.event_name != 'pull_request'
         with:
-          path: out
+          path: forward
   deploy:
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     needs: check
