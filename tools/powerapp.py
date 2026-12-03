@@ -23,7 +23,7 @@ else:                      # releases before 1.2.0 had no worked examples (D-PA8
 
 OUT, PA = ROOT / "out", pathlib.Path(os.environ.get("DPE_PA_OUT", HERE / "pa"))   # DPE_PA_OUT: write somewhere else (used by the negative tests)
 BASELINE = PA / "baseline.json"   # what the previous release contained: {"version": "...", "items": {key: hash}}
-SITE = "https://cyberdudeuk.github.io/dam-policy-explorer/"
+SITE = "https://gds-dtx.github.io/data-asset-management-hub/dam-policy-explorer/"
 NATIVE = {"index.html", "asset-test.html", "questions.html", "examples.html", "glossary.html"}   # rebuilt as native screens
 READER = [  # (file, short title, group, one-line summary)
     ("policy.html", "The policy", "Understand", "What the policy asks, who it applies to and who does what"),

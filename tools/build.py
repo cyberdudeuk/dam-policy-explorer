@@ -847,7 +847,7 @@ def track():
 """, "Track your DAM Policy return, see what you sent, and the measures GDS will report.", scripts=("checker.js", "explorer.js"))
 
 def guide():
-    site = HOME_URL.rstrip("/") + "/" if HOME_URL.startswith("https://") and "claude.ai" not in HOME_URL else "https://cyberdudeuk.github.io/dam-policy-explorer/"
+    site = HOME_URL.rstrip("/") + "/" if HOME_URL.startswith("https://") and "claude.ai" not in HOME_URL else "https://gds-dtx.github.io/data-asset-management-hub/dam-policy-explorer/"
     pkg = "" if PREVIEW else '<p><a class="btn" href="downloads/dam-policy-explorer-teams.zip" download>' + ic("i-download") + ' Download the Microsoft 365 app package (.zip)</a></p>'
     steps = [("Read the policy in plain English", "policy.html", "Five minutes on what the policy asks and who does what."),
              ("Test your possible assets", "asset-test.html", "Five questions per asset. Anything you are not sure about is included and flagged."),

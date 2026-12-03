@@ -5,6 +5,10 @@ Known issues and bugs are tracked publicly in [GitHub issues](https://github.com
 
 ## [Unreleased]
 
+### Changed (1.10.0, 3 December 2026)
+
+- The Explorer now lives in the Data Asset Management Hub, at https://gds-dtx.github.io/data-asset-management-hub/dam-policy-explorer/ (owner decision, 3 December 2026). The Hub installs it from a pinned commit of this repository. Its SharePoint portal pages, Power App, issue form and canonical links point there (D-39). The vocabulary namespace is unchanged: identifiers never change.
+
 ### Changed (1.9.0, 3 December 2026)
 
 - Every link to the DAM capability playbooks now goes to their home in the Data Asset Management Hub (78 links, including the search results and the Copilot agent's sources); the search snapshot was refreshed from the Hub (46 items, playbooks 1.16.0). A new check stops the retired address coming back (D-38).

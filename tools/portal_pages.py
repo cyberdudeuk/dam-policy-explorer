@@ -17,7 +17,7 @@ sys.path.insert(0, str(ROOT / "tools"))
 import content as C   # noqa: E402
 
 E = lambda s: html.escape(str(s), quote=True)
-SITE = "https://cyberdudeuk.github.io/dam-policy-explorer/"
+SITE = "https://gds-dtx.github.io/data-asset-management-hub/dam-policy-explorer/"
 PB = "https://gds-dtx.github.io/data-asset-management-hub/playbooks/"
 OUT = ROOT / "dist" / "portal"
 

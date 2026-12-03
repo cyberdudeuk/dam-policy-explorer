@@ -345,10 +345,15 @@ def s25_no_retired_playbooks(out):
     The Explorer still linked to the old site 78 times, so readers depended on forwarding pages in a repository that is now a
     sandbox. Nothing the Explorer publishes may point at the retired address."""
     old = "cyberdudeuk.github.io/dam-capability-playbooks"; bad = []
+    # D-39 (3 Dec 2026): the Explorer itself moved into the Hub too. Its vocabulary identifiers keep their original
+    # namespace (identifiers never change; the old address forwards), but no page may send people to the old site.
+    old_ex, ns = "cyberdudeuk.github.io/dam-policy-explorer/", "cyberdudeuk.github.io/dam-policy-explorer/vocab/dq#"
     for f in sorted(out.rglob("*")):
         if f.is_file() and f.suffix in (".html", ".json", ".jsonld", ".js", ".txt", ".xml", ".csv", ".ttl"):
-            n = f.read_text(errors="ignore").count(old)
+            t = f.read_text(errors="ignore"); n = t.count(old)
             if n: bad.append(f"{f.relative_to(out)} links to the retired playbooks site {n} time(s)")
+            m = t.replace(ns, "").count(old_ex)
+            if m: bad.append(f"{f.relative_to(out)} sends people to the Explorer's old address {m} time(s)")
     for f in [ROOT / "data" / "playbooks-snapshot.json", *sorted((ROOT / "teams").glob("*.json"))]:
         if old in f.read_text(): bad.append(f"{f.relative_to(ROOT)} names the retired playbooks site")
     return bad
@@ -636,6 +641,7 @@ def negatives(out):
         (s22_portal_pages, lambda o: (o / "portal" / "explorer.html").write_text((o / "portal" / "explorer.html").read_text().replace('href="https://', 'href="javascript:', 1))),
         (s20_playbook_results, lambda o: _label_playbook(o)),
         (s21_choices_and_open, lambda o: edit(o, "policy.html", 'id="choice-catalogue"', 'id="choice-gone"')),
+        (s25_no_retired_playbooks, lambda o: edit(o, "about.html", "<h1>", '<h1><a href="https://cyberdudeuk.github.io/dam-policy-explorer/questions.html">q</a>')),
         (s25_no_retired_playbooks, lambda o: edit(o, "index.html", "<h1>", '<h1><a href="https://cyberdudeuk.github.io/dam-capability-playbooks/quality.html">q</a>')),
         (s25_no_retired_playbooks, lambda o: (o / "explorer-data.json").write_text((o / "explorer-data.json").read_text().replace("gds-dtx.github.io/data-asset-management-hub/playbooks/", "cyberdudeuk.github.io/dam-capability-playbooks/", 1))),
         (s21_choices_and_open, lambda o: edit(o, "policy.html", '<h3 id="open">Still being decided</h3>', '<h3 id="open">Still being decided</h3><ul><li><a href="questions.html#q-extra">x</a></li></ul>')),

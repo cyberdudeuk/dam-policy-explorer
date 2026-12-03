@@ -32,7 +32,7 @@ jobs:
           python -m playwright install --with-deps chromium
           npm ci --no-audit --no-fund
       - name: Build
-        run: python -I tools/build.py --home-url "https://cyberdudeuk.github.io/dam-policy-explorer/"
+        run: python -I tools/build.py --home-url "https://gds-dtx.github.io/data-asset-management-hub/dam-policy-explorer/"
       - name: Check (static, functional, 3 widths x 3 themes with axe-core, negative tests)
         run: python -I tests/check.py --negative
       - name: Microsoft 365 app package (Microsoft's Teams and Copilot agent schemas, Teams store rules, negative tests)
