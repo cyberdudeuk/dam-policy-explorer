@@ -340,6 +340,32 @@ def s16_repo_licences(out):
         if f.exists() and re.search(r"within \d+ working days", f.read_text()): bad.append(f"{name} states a reply time")
     return bad
 
+def s26_vocab_namespace(out):
+    """D-41 (3 Dec 2026, owner decision): the vocabulary's canonical identifiers live at the Explorer's home in the Data
+    Asset Management Hub. The identifiers first published under the old address (22 Nov to 3 Dec 2026) must not be
+    orphaned: every term is declared owl:sameAs the old identifier of the same name, nothing is described under the old
+    namespace, and the tool exports plans in the Hub namespace."""
+    import rdflib
+    new = "https://gds-dtx.github.io/data-asset-management-hub/dam-policy-explorer/vocab/dq#"
+    old = "https://cyberdudeuk.github.io/dam-policy-explorer/vocab/dq#"
+    same = rdflib.URIRef("http://www.w3.org/2002/07/owl#sameAs"); bad = []
+    for name, fmt in (("dq.ttl", "turtle"), ("dq.jsonld", "json-ld")):
+        try:
+            g = rdflib.Graph().parse(str(out / "vocab" / name), format=fmt)
+        except Exception as e:
+            bad.append(f"vocab/{name} does not parse: {e}"); continue
+        subs = {str(s) for s in g.subjects() if isinstance(s, rdflib.URIRef)}
+        if not any(s.startswith(new) for s in subs): bad.append(f"vocab/{name} describes nothing in the Hub namespace")
+        for s in sorted(subs):
+            if s.startswith(old): bad.append(f"vocab/{name} describes {s} under the old namespace")
+            elif s.startswith(new) and (rdflib.URIRef(s), same, rdflib.URIRef(old + s[len(new):])) not in g:
+                bad.append(f"vocab/{name}: {s} is not owl:sameAs its old identifier")
+    try:
+        if json.loads((out / "dqap-data.json").read_text()).get("ns") != new: bad.append("the plan tool does not export in the Hub namespace")
+    except Exception as e:
+        bad.append(f"dqap-data.json unreadable: {e}")
+    return bad
+
 def s25_no_retired_playbooks(out):
     """D-38 (3 Dec 2026): the playbooks moved into the Data Asset Management Hub on 29 Nov 2026 and their old site only forwards.
     The Explorer still linked to the old site 78 times, so readers depended on forwarding pages in a repository that is now a
@@ -358,7 +384,7 @@ def s25_no_retired_playbooks(out):
         if old in f.read_text(): bad.append(f"{f.relative_to(ROOT)} names the retired playbooks site")
     return bad
 
-STATIC = [s25_no_retired_playbooks, s24_dqap, s23_three_choices, s22_portal_pages, s21_choices_and_open, s20_playbook_results, s19_no_tracked_build_outputs, s18_section_citations, s16_repo_licences, s12_agent_open_sources, s11_no_unagreed_promises, s10_class_collision, s1_banned, s2_emails, s3_csp, s4_links, s5_external, s6_structure, s7_traceability, s8_contact, s9_wording, s13_topics_grouped, s14_css_vars_defined, s15_class_collisions, s17_source_hosts]
+STATIC = [s26_vocab_namespace, s25_no_retired_playbooks, s24_dqap, s23_three_choices, s22_portal_pages, s21_choices_and_open, s20_playbook_results, s19_no_tracked_build_outputs, s18_section_citations, s16_repo_licences, s12_agent_open_sources, s11_no_unagreed_promises, s10_class_collision, s1_banned, s2_emails, s3_csp, s4_links, s5_external, s6_structure, s7_traceability, s8_contact, s9_wording, s13_topics_grouped, s14_css_vars_defined, s15_class_collisions, s17_source_hosts]
 
 # ---------------- browser checks ----------------
 class Quiet(http.server.SimpleHTTPRequestHandler):
@@ -641,6 +667,9 @@ def negatives(out):
         (s22_portal_pages, lambda o: (o / "portal" / "explorer.html").write_text((o / "portal" / "explorer.html").read_text().replace('href="https://', 'href="javascript:', 1))),
         (s20_playbook_results, lambda o: _label_playbook(o)),
         (s21_choices_and_open, lambda o: edit(o, "policy.html", 'id="choice-catalogue"', 'id="choice-gone"')),
+        (s26_vocab_namespace, lambda o: (o / "vocab" / "dq.ttl").write_text((o / "vocab" / "dq.ttl").read_text().replace("owl:sameAs", "rdfs:seeAlso", 1).replace("@prefix owl:", "@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .\n@prefix owl:", 1))),
+        (s26_vocab_namespace, lambda o: (o / "vocab" / "dq.jsonld").write_text((o / "vocab" / "dq.jsonld").read_text().replace('"dq": "https://gds-dtx.github.io/data-asset-management-hub/dam-policy-explorer/vocab/dq#"', '"dq": "https://cyberdudeuk.github.io/dam-policy-explorer/vocab/dq#"', 1))),
+        (s26_vocab_namespace, lambda o: (o / "dqap-data.json").write_text((o / "dqap-data.json").read_text().replace("gds-dtx.github.io/data-asset-management-hub/dam-policy-explorer/vocab", "cyberdudeuk.github.io/dam-policy-explorer/vocab", 1))),
         (s25_no_retired_playbooks, lambda o: edit(o, "about.html", "<h1>", '<h1><a href="https://cyberdudeuk.github.io/dam-policy-explorer/questions.html">q</a>')),
         (s25_no_retired_playbooks, lambda o: edit(o, "index.html", "<h1>", '<h1><a href="https://cyberdudeuk.github.io/dam-capability-playbooks/quality.html">q</a>')),
         (s25_no_retired_playbooks, lambda o: (o / "explorer-data.json").write_text((o / "explorer-data.json").read_text().replace("gds-dtx.github.io/data-asset-management-hub/playbooks/", "cyberdudeuk.github.io/dam-capability-playbooks/", 1))),

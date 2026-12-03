@@ -10,7 +10,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 TPL = json.loads((ROOT / "data" / "dqap-template.json").read_text())
-DQ = "https://cyberdudeuk.github.io/dam-policy-explorer/vocab/dq#"
+DQ = "https://gds-dtx.github.io/data-asset-management-hub/dam-policy-explorer/vocab/dq#"  # D-41
 
 
 def serial(day):

@@ -10,7 +10,8 @@ bookmarks and shared addresses land on the same page in the Hub, keeping any #se
 - Each page: a meta refresh and a canonical link to its Hub address, noindex, a strict Content Security Policy with no
   inline script, and a plain link for anyone whose browser does not follow the refresh.
 - assets/retired.js keeps the #section, and only ever forwards to the Hub's address (allowlist).
-- vocab/ is published unchanged: the data quality vocabulary's identifiers use this address and identifiers never change.
+- vocab/ is published unchanged: the vocabulary's first identifiers (22 Nov to 3 Dec 2026) use this address and must keep
+  resolving; the files declare each one owl:sameAs its canonical identifier in the Hub (D-41).
 - sw.js is replaced by one that clears this app's offline copies and unregisters itself, so an installed copy of the old
   app cannot keep showing old pages.
 """
