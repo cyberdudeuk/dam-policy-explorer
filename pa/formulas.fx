@@ -13,7 +13,7 @@ nfDesign = App.Width = 640 && App.Height = 1136;
 nfShort = App.Height < 1100;
 nfTiny = App.Width < 720;
 nfTiles = nfCompact || (nfShort && !nfWide);
-nfVersion = "1.10.0";
+nfVersion = "1.11.0";
 nfChecked = "2026-12-03";
 nfSite = "https://gds-dtx.github.io/data-asset-management-hub/dam-policy-explorer/";
 nfBaseVer = "1.6.1";

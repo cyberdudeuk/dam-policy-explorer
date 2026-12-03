@@ -5,6 +5,10 @@ Known issues and bugs are tracked publicly in [GitHub issues](https://github.com
 
 ## [Unreleased]
 
+### Changed (1.11.0, 3 December 2026)
+
+- The data quality dimensions vocabulary has a new canonical namespace at the Explorer's home in the Data Asset Management Hub: https://gds-dtx.github.io/data-asset-management-hub/dam-policy-explorer/vocab/dq# (owner decision, 3 December 2026). Every term is declared `owl:sameAs` the identifier of the same name under the first namespace (https://cyberdudeuk.github.io/dam-policy-explorer/vocab/dq#, published from 22 November 2026), and the old address keeps serving the same files, so identifiers already harvested still resolve and lead to the new ones. Plans exported by the data quality action plan tool now use the Hub namespace. A new check stops terms being described under the old namespace or losing their link to it (D-41).
+
 ### Changed (3 December 2026, after the Hub release 2026-12-03.1)
 
 - This repository's own site now forwards every page to the same page in the Data Asset Management Hub, keeping any #section. The vocabulary files stay at their address, and installed copies of the app clear their offline store (D-40). The full Explorer is still built and checked here on every change; the Hub installs it from a pinned commit.

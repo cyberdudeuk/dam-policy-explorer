@@ -396,7 +396,12 @@ def asset_test():
 <p><button type="button" class="btn secondary" data-download>{ic("i-download")} Download the assets left out (CSV)</button> <button type="button" class="btn secondary" data-clear>Clear the list</button></p></section>
 """, "Check a possible asset against the DAM Policy scope rules, one question at a time.")
 
-DQ_NS = "https://cyberdudeuk.github.io/dam-policy-explorer/vocab/dq#"
+# D-41 (3 Dec 2026, owner decision): the vocabulary's canonical namespace is the Explorer's home in the Data Asset
+# Management Hub, an accepted government-organisation address. The first namespace (DQ_NS_OLD) was published from
+# 22 Nov to 3 Dec 2026 (release 1.7.0 to 1.10.0); every term keeps resolving there (the old site serves these same files) and is declared
+# owl:sameAs its Hub identifier, so nothing that harvested the old identifiers breaks.
+DQ_NS = "https://gds-dtx.github.io/data-asset-management-hub/dam-policy-explorer/vocab/dq#"
+DQ_NS_OLD = "https://cyberdudeuk.github.io/dam-policy-explorer/vocab/dq#"
 
 
 def short_src(u):
@@ -419,27 +424,27 @@ def dqap_data():
 def dq_vocab():
     """The six GOV.UK dimensions as a SKOS concept scheme of dqv:Dimension, in Turtle and JSON-LD."""
     ttl = ["@prefix dqv: <http://www.w3.org/ns/dqv#> .", "@prefix skos: <http://www.w3.org/2004/02/skos/core#> .",
-           "@prefix dcterms: <http://purl.org/dc/terms/> .", "@prefix ldqd: <http://www.w3.org/2016/05/ldqd#> .", f"@prefix dq: <{DQ_NS}> .", "",
+           "@prefix dcterms: <http://purl.org/dc/terms/> .", "@prefix ldqd: <http://www.w3.org/2016/05/ldqd#> .", "@prefix owl: <http://www.w3.org/2002/07/owl#> .", f"@prefix dq: <{DQ_NS}> .", "",
            "dq:scheme a skos:ConceptScheme ;", '  skos:prefLabel "Data quality dimensions in the GOV.UK DQAP implementation guide"@en ;',
-           f'  dcterms:source <{C.GOVUK["dqap"][1]}#use-data-quality-dimensions> ;',
-           '  skos:note "Prototype namespace published by the DAM Policy Explorer, not an official GDS vocabulary. Definitions are from GOV.UK (Open Government Licence)."@en .', "",
-           "dq:damaUK a dqv:Category ;", '  skos:prefLabel "Core dimensions defined by DAMA UK, as listed in the GOV.UK DQAP implementation guide"@en ;', "  skos:inScheme dq:scheme .", ""]
+           f'  dcterms:source <{C.GOVUK["dqap"][1]}#use-data-quality-dimensions> ;', f"  owl:sameAs <{DQ_NS_OLD}scheme> ;",
+           '  skos:note "Prototype namespace published by the DAM Policy Explorer in the Data Asset Management Hub, not an official GDS vocabulary. Each term is the same as the identifier of the same name first published under https://cyberdudeuk.github.io/dam-policy-explorer/vocab/dq# (owl:sameAs). Definitions are from GOV.UK (Open Government Licence)."@en .', "",
+           "dq:damaUK a dqv:Category ;", '  skos:prefLabel "Core dimensions defined by DAMA UK, as listed in the GOV.UK DQAP implementation guide"@en ;', f"  owl:sameAs <{DQ_NS_OLD}damaUK> ;", "  skos:inScheme dq:scheme .", ""]
     en = lambda t: {"@value": t, "@language": "en"}
     graph = [{"@id": "dq:scheme", "@type": "skos:ConceptScheme", "skos:prefLabel": en("Data quality dimensions in the GOV.UK DQAP implementation guide"),
-              "dcterms:source": {"@id": C.GOVUK["dqap"][1] + "#use-data-quality-dimensions"},
-              "skos:note": en("Prototype namespace published by the DAM Policy Explorer, not an official GDS vocabulary. Definitions are from GOV.UK (Open Government Licence).")},
-             {"@id": "dq:damaUK", "@type": "dqv:Category", "skos:prefLabel": en("Core dimensions defined by DAMA UK, as listed in the GOV.UK DQAP implementation guide"), "skos:inScheme": {"@id": "dq:scheme"}}]
+              "dcterms:source": {"@id": C.GOVUK["dqap"][1] + "#use-data-quality-dimensions"}, "owl:sameAs": {"@id": DQ_NS_OLD + "scheme"},
+              "skos:note": en("Prototype namespace published by the DAM Policy Explorer in the Data Asset Management Hub, not an official GDS vocabulary. Each term is the same as the identifier of the same name first published under https://cyberdudeuk.github.io/dam-policy-explorer/vocab/dq# (owl:sameAs). Definitions are from GOV.UK (Open Government Licence).")},
+             {"@id": "dq:damaUK", "@type": "dqv:Category", "skos:prefLabel": en("Core dimensions defined by DAMA UK, as listed in the GOV.UK DQAP implementation guide"), "owl:sameAs": {"@id": DQ_NS_OLD + "damaUK"}, "skos:inScheme": {"@id": "dq:scheme"}}]
     for d in C.DQ_DIMS:
         m = (f' ;\n  skos:closeMatch ldqd:{d["close"]}' if d.get("close") else "") + (f' ;\n  skos:relatedMatch ldqd:{d["related"]}' if d.get("related") else "")
         ttl += [f'dq:{d["id"]} a dqv:Dimension, skos:Concept ;', f'  skos:prefLabel "{d["label"]}"@en ;', f'  skos:definition "{d["def"]}"@en ;',
-                "  skos:inScheme dq:scheme ;", f"  dqv:inCategory dq:damaUK{m} .", ""]
+                f"  owl:sameAs <{DQ_NS_OLD}{d['id']}> ;", "  skos:inScheme dq:scheme ;", f"  dqv:inCategory dq:damaUK{m} .", ""]
         n = {"@id": f'dq:{d["id"]}', "@type": ["dqv:Dimension", "skos:Concept"], "skos:prefLabel": {"@value": d["label"], "@language": "en"},
-             "skos:definition": {"@value": d["def"], "@language": "en"}, "skos:inScheme": {"@id": "dq:scheme"}, "dqv:inCategory": {"@id": "dq:damaUK"}}
+             "skos:definition": {"@value": d["def"], "@language": "en"}, "owl:sameAs": {"@id": DQ_NS_OLD + d["id"]}, "skos:inScheme": {"@id": "dq:scheme"}, "dqv:inCategory": {"@id": "dq:damaUK"}}
         if d.get("close"): n["skos:closeMatch"] = {"@id": "ldqd:" + d["close"]}
         if d.get("related"): n["skos:relatedMatch"] = {"@id": "ldqd:" + d["related"]}
         graph.append(n)
     ctx = {"dqv": "http://www.w3.org/ns/dqv#", "skos": "http://www.w3.org/2004/02/skos/core#", "dcterms": "http://purl.org/dc/terms/",
-           "ldqd": "http://www.w3.org/2016/05/ldqd#", "dq": DQ_NS}
+           "ldqd": "http://www.w3.org/2016/05/ldqd#", "owl": "http://www.w3.org/2002/07/owl#", "dq": DQ_NS}
     return "\n".join(ttl), json.dumps({"@context": ctx, "@graph": graph}, indent=1)
 
 
