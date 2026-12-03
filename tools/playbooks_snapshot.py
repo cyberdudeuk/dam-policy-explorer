@@ -15,7 +15,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "data" / "playbooks-snapshot.json"
-BASE = "https://cyberdudeuk.github.io/dam-capability-playbooks/"
+BASE = "https://gds-dtx.github.io/data-asset-management-hub/playbooks/"
 # Main pages a coordinator would go to; capabilities are already in the explorer's own search.
 PAGES = ["governance.html", "cataloguing.html", "quality.html", "change.html", "tooling.html", "sectors.html",
          "personas.html", "learning.html", "library.html", "community.html", "capability-model.html", "bodies.html"]

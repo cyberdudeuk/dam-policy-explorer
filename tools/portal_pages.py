@@ -18,7 +18,7 @@ import content as C   # noqa: E402
 
 E = lambda s: html.escape(str(s), quote=True)
 SITE = "https://cyberdudeuk.github.io/dam-policy-explorer/"
-PB = "https://cyberdudeuk.github.io/dam-capability-playbooks/"
+PB = "https://gds-dtx.github.io/data-asset-management-hub/playbooks/"
 OUT = ROOT / "dist" / "portal"
 
 

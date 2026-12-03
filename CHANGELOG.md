@@ -5,6 +5,12 @@ Known issues and bugs are tracked publicly in [GitHub issues](https://github.com
 
 ## [Unreleased]
 
+### Changed (1.9.0, 3 December 2026)
+
+- Every link to the DAM capability playbooks now goes to their home in the Data Asset Management Hub (78 links, including the search results and the Copilot agent's sources); the search snapshot was refreshed from the Hub (46 items, playbooks 1.16.0). A new check stops the retired address coming back (D-38).
+- Sources last checked: 3 December 2026. The GOV.UK content API shows none of the eight GOV.UK pages the Explorer cites has changed since 27 May 2026.
+- Microsoft 365 app package 1.3.1 (the agent's playbooks source moved to the Hub).
+
 ### Added
 
 - 1.8.0 (2 December 2026): terms of use page (`terms.html`), used as the terms link in the Microsoft 365 app package; package checks against Microsoft's published Teams and Copilot agent schemas, plus Teams store rules (`tests/check_teams.py`, D-37).

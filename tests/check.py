@@ -116,7 +116,7 @@ def s20_playbook_results(out):
     """1.5.0 guard: search includes a pinned snapshot of the capability playbooks. Every playbook result must link to the
     playbooks site (so a tampered snapshot cannot inject another site or a script URL), and the count must match the snapshot."""
     d = json.loads((out / "explorer-data.json").read_text()); snap = json.loads((ROOT / "data" / "playbooks-snapshot.json").read_text())
-    base = "https://cyberdudeuk.github.io/dam-capability-playbooks/"; bad = []
+    base = "https://gds-dtx.github.io/data-asset-management-hub/playbooks/"; bad = []
     items = [i for i in d["index"] if i["k"] == "Playbook"]
     if len(items) != snap["count"] or not items: bad.append(f"{len(items)} playbook results, snapshot says {snap['count']}")
     for i in items:
@@ -340,7 +340,20 @@ def s16_repo_licences(out):
         if f.exists() and re.search(r"within \d+ working days", f.read_text()): bad.append(f"{name} states a reply time")
     return bad
 
-STATIC = [s24_dqap, s23_three_choices, s22_portal_pages, s21_choices_and_open, s20_playbook_results, s19_no_tracked_build_outputs, s18_section_citations, s16_repo_licences, s12_agent_open_sources, s11_no_unagreed_promises, s10_class_collision, s1_banned, s2_emails, s3_csp, s4_links, s5_external, s6_structure, s7_traceability, s8_contact, s9_wording, s13_topics_grouped, s14_css_vars_defined, s15_class_collisions, s17_source_hosts]
+def s25_no_retired_playbooks(out):
+    """D-38 (3 Dec 2026): the playbooks moved into the Data Asset Management Hub on 29 Nov 2026 and their old site only forwards.
+    The Explorer still linked to the old site 78 times, so readers depended on forwarding pages in a repository that is now a
+    sandbox. Nothing the Explorer publishes may point at the retired address."""
+    old = "cyberdudeuk.github.io/dam-capability-playbooks"; bad = []
+    for f in sorted(out.rglob("*")):
+        if f.is_file() and f.suffix in (".html", ".json", ".jsonld", ".js", ".txt", ".xml", ".csv", ".ttl"):
+            n = f.read_text(errors="ignore").count(old)
+            if n: bad.append(f"{f.relative_to(out)} links to the retired playbooks site {n} time(s)")
+    for f in [ROOT / "data" / "playbooks-snapshot.json", *sorted((ROOT / "teams").glob("*.json"))]:
+        if old in f.read_text(): bad.append(f"{f.relative_to(ROOT)} names the retired playbooks site")
+    return bad
+
+STATIC = [s25_no_retired_playbooks, s24_dqap, s23_three_choices, s22_portal_pages, s21_choices_and_open, s20_playbook_results, s19_no_tracked_build_outputs, s18_section_citations, s16_repo_licences, s12_agent_open_sources, s11_no_unagreed_promises, s10_class_collision, s1_banned, s2_emails, s3_csp, s4_links, s5_external, s6_structure, s7_traceability, s8_contact, s9_wording, s13_topics_grouped, s14_css_vars_defined, s15_class_collisions, s17_source_hosts]
 
 # ---------------- browser checks ----------------
 class Quiet(http.server.SimpleHTTPRequestHandler):
@@ -623,6 +636,8 @@ def negatives(out):
         (s22_portal_pages, lambda o: (o / "portal" / "explorer.html").write_text((o / "portal" / "explorer.html").read_text().replace('href="https://', 'href="javascript:', 1))),
         (s20_playbook_results, lambda o: _label_playbook(o)),
         (s21_choices_and_open, lambda o: edit(o, "policy.html", 'id="choice-catalogue"', 'id="choice-gone"')),
+        (s25_no_retired_playbooks, lambda o: edit(o, "index.html", "<h1>", '<h1><a href="https://cyberdudeuk.github.io/dam-capability-playbooks/quality.html">q</a>')),
+        (s25_no_retired_playbooks, lambda o: (o / "explorer-data.json").write_text((o / "explorer-data.json").read_text().replace("gds-dtx.github.io/data-asset-management-hub/playbooks/", "cyberdudeuk.github.io/dam-capability-playbooks/", 1))),
         (s21_choices_and_open, lambda o: edit(o, "policy.html", '<h3 id="open">Still being decided</h3>', '<h3 id="open">Still being decided</h3><ul><li><a href="questions.html#q-extra">x</a></li></ul>')),
         (s17_source_hosts, lambda o: edit(o, "questions.html", "(digital-economy-act-register.data.gov.uk)<span", "(GOV.UK)<span")),
         (s5_external, lambda o: edit(o, "index.html", 'target="_blank" rel="noopener noreferrer"', '')),

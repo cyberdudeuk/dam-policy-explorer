@@ -521,7 +521,7 @@ def dqap():
 
 <h2 id="more">{ic("i-help")} More help</h2>
 <ul><li><a href="{C.DQAP_PAGE_URL}">Implement a data quality action plan (GOV.UK)</a>: the guide, the issues framework and the template.</li>
-<li><a href="https://cyberdudeuk.github.io/dam-capability-playbooks/quality.html">Data quality playbook</a>: the seven steps in practice, with checklists, roles and templates.</li>
+<li><a href="https://gds-dtx.github.io/data-asset-management-hub/playbooks/quality.html">Data quality playbook</a>: the seven steps in practice, with checklists, roles and templates.</li>
 <li><a href="https://cyberdudeuk.github.io/dq-commons/check.html">Check a CSV file against rules in the browser</a> and <a href="https://cyberdudeuk.github.io/dq-commons/guidance.html">score issues with the issues framework</a> (Data Quality Commons).</li></ul>
 """, "Check a data quality action plan, build one step by step, or test your own process against the seven steps, on your device.", scripts=("explorer.js", "dqap.js"))
 
@@ -960,7 +960,7 @@ def about():
 <p>We follow the <a href="{E(C.GOVUK["standard"][1])}">Service Standard</a>, the <a href="https://gds-way.digital.cabinet-office.gov.uk/">GDS Way</a> and the <a href="https://www.gov.uk/guidance/content-design/writing-for-gov-uk">GOV.UK guidance on writing</a>. That means we start from users' needs, write in plain English, make every page work without JavaScript, test with assistive technology and publish what we change.</p>
 
 <h2 id="playbooks">Search across the capability playbooks</h2>
-<p>Search here also finds {PB_SNAP["count"]} pages of the <a href="https://cyberdudeuk.github.io/dam-capability-playbooks/">DAM capability playbooks</a>: their main pages, sector supplements and learning modules. It shows each one's title, a line about it and a link; the content stays in the playbooks, so nothing is copied twice. The list is from playbooks version {E(str(PB_SNAP["playbooks_version"]))}, as at {long_date(PB_SNAP["playbooks_as_of"])}, read on {long_date(PB_SNAP["retrieved"])}.</p>
+<p>Search here also finds {PB_SNAP["count"]} pages of the <a href="https://gds-dtx.github.io/data-asset-management-hub/playbooks/">DAM capability playbooks</a>: their main pages, sector supplements and learning modules. It shows each one's title, a line about it and a link; the content stays in the playbooks, so nothing is copied twice. The list is from playbooks version {E(str(PB_SNAP["playbooks_version"]))}, as at {long_date(PB_SNAP["playbooks_as_of"])}, read on {long_date(PB_SNAP["retrieved"])}.</p>
 
 <h2 id="channels">Where you can use it</h2>
 <ul class="tiles channels">
