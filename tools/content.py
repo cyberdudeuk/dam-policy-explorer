@@ -12,9 +12,9 @@ Coordinators Working Group, Knowledge Hub, DCAP Working Group, email and meeting
 organisations are removed: each need is paraphrased and counted, never quoted.
 """
 
-VERSION = "1.8.0"
-BUILD_DATE = "2026-12-02"
-CONTENT_CHECKED = "2026-11-18"          # date the GOV.UK sources were last re-read
+VERSION = "1.9.0"
+BUILD_DATE = "2026-12-03"
+CONTENT_CHECKED = "2026-12-03"          # date the GOV.UK sources were last re-read
 REGISTER_SNAPSHOT = "2026-11-18"        # Question and Insight Register snapshot used for the needs
 STALE_AFTER_DAYS = 30
 CONTACT = "https://forms.cloud.microsoft/e/SLBvuPX7jK"   # Microsoft Form "DAM Policy Explorer: contact us", anyone can respond (owner decision, 18 Nov 2026)
@@ -101,7 +101,7 @@ NEEDS = [
     {"id": "N42", "theme": "Roles", "need": "Should we set up a new team for the DAM Policy, or absorb it into existing roles?", "raised": 1, "qa": "resourcing"},
 ]
 
-PLAYBOOKS_URL = "https://cyberdudeuk.github.io/dam-capability-playbooks/"
+PLAYBOOKS_URL = "https://gds-dtx.github.io/data-asset-management-hub/playbooks/"
 P, C, M, O, D, DQI, Q, F = (GOVUK[k] for k in ("policy", "cda", "metadata", "ownership", "dqap", "dqissues", "dqf", "tcop10"))
 
 # D-31: citations link to the section an answer rests on, not the whole document (owner rule, 19 Nov 2026).
@@ -176,7 +176,7 @@ QA = [
      "a": "<p>Usually not. The organisation that holds the source lists it in its return, because it is accountable for it. You own and look after the copy you hold, but an unchanged copy is not a separate critical data asset.</p><p>List it yourself only if you have materially changed or enriched it, so that your version has become a source in its own right.</p><p>To check it will be listed, ask the other organisation's DAM Policy coordinator. If you do not know who that is, ask GDS through the contact form. You can also record the dependency in your own catalogue, so the link is not lost.</p>",
      "src": [sec("cda", "identifyingyour-source-data-set"), sec("ownership", "data-from-a-third-party")]},
     {"id": "supplier-data", "topic": S, "prov": "practice", "q": "A supplier builds or runs the system that holds a critical data set for us. Who lists it, and who owns it?",
-     "a": "<p>You do, if your organisation is accountable for the data. A supplier building or hosting a system does not move that accountability: the scope principle asks whether your organisation manages or controls the data, not whose servers it sits on. So list the asset in your return and give it a data owner in your organisation.</p><p>Then make sure the contract lets you meet the policy: access to the metadata, a way to manage quality, and the data handed back when the contract ends. The capability playbooks have <a href=\"https://cyberdudeuk.github.io/dam-capability-playbooks/capabilities.html#CR-20\">guidance on supplier-held data</a> and <a href=\"https://cyberdudeuk.github.io/dam-capability-playbooks/tooling.html\">requirements you can reuse in procurement</a>.</p>",
+     "a": "<p>You do, if your organisation is accountable for the data. A supplier building or hosting a system does not move that accountability: the scope principle asks whether your organisation manages or controls the data, not whose servers it sits on. So list the asset in your return and give it a data owner in your organisation.</p><p>Then make sure the contract lets you meet the policy: access to the metadata, a way to manage quality, and the data handed back when the contract ends. The capability playbooks have <a href=\"https://gds-dtx.github.io/data-asset-management-hub/playbooks/capabilities.html#CR-20\">guidance on supplier-held data</a> and <a href=\"https://gds-dtx.github.io/data-asset-management-hub/playbooks/tooling.html\">requirements you can reuse in procurement</a>.</p>",
      "src": [sec("cda", "ownership-and-accountability"), sec("ownership", "data-from-a-third-party")]},
     {"id": "official-stats", "topic": S, "prov": "policy", "q": "Are official statistics, or our extracts of another department's statistics, in scope?",
      "a": "<p>Do not list published official statistics themselves. List the data behind them: the administrative data, surveys and censuses. That data is listed by the organisation that is accountable for it.</p><p>An extract you take from another department is yours to list only if you have materially changed or enriched it. Otherwise the source belongs to the other department.</p>",
@@ -459,7 +459,7 @@ ROADMAP = [
 ]
 
 # ---------------- Capabilities and playbooks (from the DAM capability playbooks, capability model 1.16, read 18 Nov 2026) ----------------
-PLAYBOOKS = "https://cyberdudeuk.github.io/dam-capability-playbooks/"
+PLAYBOOKS = "https://gds-dtx.github.io/data-asset-management-hub/playbooks/"
 CAP_LINK = {"Explicit": "The policy names it as a requirement or responsibility.",
             "Implicit": "The policy depends on it to meet a requirement, but does not name it.",
             "Inferred": "Not in the policy text. The playbooks' judgement from good practice and related guidance."}
@@ -688,7 +688,7 @@ AUTHORITY = [
     ("Its guidance on GOV.UK", "How to identify assets, record metadata, own data and plan for quality.", GOVUK["cda"][1]),
     ("GDS positions", "Answers GDS has given coordinators, mostly in the DAM Policy FAQs. Labelled GDS position here.", None),
     ("This explorer", "Plain-English answers, each labelled with where it comes from, and worked examples.", None),
-    ("The DAM capability playbooks", "How to build the capabilities behind the policy. A prototype, not government guidance.", "https://cyberdudeuk.github.io/dam-capability-playbooks/"),
+    ("The DAM capability playbooks", "How to build the capabilities behind the policy. A prototype, not government guidance.", "https://gds-dtx.github.io/data-asset-management-hub/playbooks/"),
 ]
 
 MYTHS = [

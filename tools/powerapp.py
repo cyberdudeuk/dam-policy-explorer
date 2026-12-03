@@ -449,7 +449,7 @@ def formulas(pages, sections, qas, exs, glo):
     # Capability playbooks: title, one line and a link from the pinned snapshot; opened in the browser, never copied.
     # Not flagged New: they are not this app's content, and would crowd out real changes in What is new.
     pbs = json.loads((ROOT / "data" / "playbooks-snapshot.json").read_text())["items"] if (ROOT / "data" / "playbooks-snapshot.json").exists() else []
-    idx += [("Playbook", it["t"], "url", it["u"], 0, it["x"], "") for it in pbs if it["u"].startswith("https://cyberdudeuk.github.io/dam-capability-playbooks/")]
+    idx += [("Playbook", it["t"], "url", it["u"], 0, it["x"], "") for it in pbs if it["u"].startswith("https://gds-dtx.github.io/data-asset-management-hub/playbooks/")]
     f += f"nfNewCount = {sum(1 for r in idx if r[6])};\n"
     IC = {"Page": ("Journal", "RGBA(11,85,163,1)", "RGBA(230,238,247,1)"), "Answer": ("QuestionMark", "RGBA(0,105,92,1)", "RGBA(224,240,238,1)"), "Example": ("LevelsLayersItems", "RGBA(138,74,0,1)", "RGBA(247,237,224,1)"), "Glossary": ("Tag", "RGBA(90,47,138,1)", "RGBA(238,232,245,1)"), "Playbook": ("Globe", "RGBA(55,65,81,1)", "RGBA(236,238,241,1)")}
     f += table("nfIndex", ["type", "title", "kind", "ref", "n", "t", "flag", "ic", "col", "tint"], [(*r, Raw("Icon." + IC[r[0]][0]), Raw(IC[r[0]][1]), Raw(IC[r[0]][2])) for r in idx])
