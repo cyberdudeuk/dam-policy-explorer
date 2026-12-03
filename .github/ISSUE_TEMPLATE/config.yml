@@ -4,5 +4,5 @@ contact_links:
     url: https://forms.cloud.microsoft/e/SLBvuPX7jK
     about: The explorer's contact form. Use it for anything that should not be public.
   - name: Open the DAM Policy Explorer
-    url: https://cyberdudeuk.github.io/dam-policy-explorer/
+    url: https://gds-dtx.github.io/data-asset-management-hub/dam-policy-explorer/
     about: The web version, which is tested to WCAG 2.2 AA.

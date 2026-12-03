@@ -9,7 +9,7 @@
 // headings, paragraphs, lists, links and emphasis, put it in the page's first text web part, save and publish.
 (async () => {
   const SITE = '/sites/developingourdirectorate';
-  const SRC = 'https://cyberdudeuk.github.io/dam-policy-explorer/portal/';
+  const SRC = 'https://gds-dtx.github.io/data-asset-management-hub/dam-policy-explorer/portal/';
   const PAGES = [
     { file: 'DAM-Policy-Explorer.aspx', title: 'DAM Policy Explorer', body: 'explorer.html' },
     { file: 'DAM-capability-playbooks.aspx', title: 'DAM capability playbooks', body: 'playbooks.html' },

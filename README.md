@@ -4,7 +4,7 @@
 
 A one-stop shop for the UK government Data Asset Management (DAM) Policy, made for DAM Policy coordinators and usable by anyone. Built to the Service Standard, the GDS Way and WCAG 2.2 AA, for delivery on Microsoft 365 (Teams, Outlook, Microsoft 365 app, Copilot) via Azure Static Web Apps.
 
-**Open it:** [cyberdudeuk.github.io/dam-policy-explorer](https://cyberdudeuk.github.io/dam-policy-explorer/) ·
+**Open it:** [in the Data Asset Management Hub](https://gds-dtx.github.io/data-asset-management-hub/dam-policy-explorer/) (since 3 December 2026; the old address forwards there) ·
 **Version:** 1.3.0 (19 November 2026) ·
 **Status:** prototype, in development. This is not policy: the GOV.UK pages on the Data Asset Management Policy are the authority.
 
