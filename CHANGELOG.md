@@ -5,6 +5,10 @@ Known issues and bugs are tracked publicly in [GitHub issues](https://github.com
 
 ## [Unreleased]
 
+### Changed (3 December 2026, after the Hub release 2026-12-03.1)
+
+- This repository's own site now forwards every page to the same page in the Data Asset Management Hub, keeping any #section. The vocabulary files stay at their address, and installed copies of the app clear their offline store (D-40). The full Explorer is still built and checked here on every change; the Hub installs it from a pinned commit.
+
 ### Changed (1.10.0, 3 December 2026)
 
 - The Explorer now lives in the Data Asset Management Hub, at https://gds-dtx.github.io/data-asset-management-hub/dam-policy-explorer/ (owner decision, 3 December 2026). The Hub installs it from a pinned commit of this repository. Its SharePoint portal pages, Power App, issue form and canonical links point there (D-39). The vocabulary namespace is unchanged: identifiers never change.
