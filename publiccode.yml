@@ -1,0 +1,33 @@
+# publiccode.yml: machine-readable description for public sector software catalogues.
+# Standard: https://yml.publiccode.tools  Drafted from the launchpad card and CITATION.cff, following the
+# dq-commons pattern. legal.license restates the repository's own licence files; it changes no licence.
+# No email address is given: contact is by the contact form only.
+publiccodeYmlVersion: '0'
+name: DAM Policy Explorer
+url: https://github.com/cyberdudeuk/dam-policy-explorer
+landingURL: https://cyberdudeuk.github.io/dam-policy-explorer/
+platforms:
+- web
+categories:
+- knowledge-management
+developmentStatus: development
+softwareType: standalone/web
+description:
+  en:
+    shortDescription: 'A one-stop shop for the UK government Data Asset Management Policy, made for DAM Policy coordinators
+      and usable by anyone: the policy in plain...'
+    longDescription: 'A one-stop shop for the UK government Data Asset Management Policy, made for DAM Policy coordinators
+      and usable by anyone: the policy in plain English, questions and answers, and the return step by step. It is for: DAM
+      Policy coordinators, data owners and stewards, and anyone working on the return. Status, as the project states it: Prototype:
+      in development.'
+    documentation: https://cyberdudeuk.github.io/dam-policy-explorer/
+legal:
+  license: MIT AND OGL-UK-3.0
+maintenance:
+  type: community
+  contacts:
+  - name: DAM Policy Explorer maintainers (contact form only)
+localisation:
+  localisationReady: false
+  availableLanguages:
+  - en
